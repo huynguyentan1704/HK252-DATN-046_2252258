@@ -1,0 +1,97 @@
+phase: 3
+description: "Phase 3 — Confidence-based SS, ARM1D, unfreeze encoder — run phase3_ss2"
+
+model:
+  d_model      : 256
+  vocab_size   : 282
+  n_layers     : 6
+  n_heads      : 8
+  ffn_dim      : 1024
+  patch_size   : 8
+  dropout      : 0.1
+  use_count    : false
+  dec_n_layers : 4
+  aux_drop_rate: 0.30
+  arm_dc       : 32
+  arm_kernel   : 5
+
+training:
+  batch_size     : 32
+  num_workers    : 4
+  pin_memory     : false
+  prefetch_factor: 2
+  cache_images   : false
+  max_epochs     : 25
+  clip_grad_norm : 1.0
+  freeze_encoder : false
+
+optimizer:
+  type        : adamw
+  lr_encoder  : 1.0e-5
+  lr_decoder  : 1.0e-4
+  weight_decay: 1.0e-4
+  betas       : [0.9, 0.999]
+
+scheduler:
+  type        : cosine_with_warmup
+  warmup_steps: 100
+  min_lr      : 5.0e-6
+
+loss:
+  weights:
+    ce      : 1.00
+    struct  : 0.30
+    token1  : 0.20
+    token2  : 0.10
+    coverage: 0.10
+    contrast: 0.05
+  flags:
+    use_coverage: true
+    use_contrast: false
+
+scheduled_sampling:
+  enabled             : true
+  initial_ratio       : 0.05   # cố định, không tăng
+  increment           : 0.0    # fix: không tăng theo epoch
+  max_ratio           : 0.06   # ceiling cứng
+  confidence_threshold: 0.85   # chỉ inject khi model confident
+  guard:
+    repeat_rate_max: 0.35
+
+coverage_loss:
+  weight_start : 0.10
+  weight_target: 0.10
+
+data:
+  train_jsonl: "datasets/im2latex/im2latex_train.jsonl"
+  val_jsonl  : "datasets/im2latex/im2latex_val.jsonl"
+  img_dir    : "datasets/im2latex/image"
+
+checkpoint:
+  load_encoder: "mer_decoder/runs/phase2_run2_best.pt"
+  load_decoder: "mer_decoder/runs/phase2_run2_best.pt"
+  save_dir    : "mer_decoder/runs"
+  last        : "mer_decoder/runs/phase3_ss2_last.pt"
+  best        : "mer_decoder/runs/phase3_ss2_best.pt"
+  best_metric : "exact_match"
+  save_every  : 1
+
+logging:
+  log_every : 50
+  eval_every: 1
+  run_name  : "phase3_ss2"
+  log_dir   : "logs/phase3_ss2"
+
+early_stopping:
+  patience : 7
+  min_delta: 1.0e-4
+  monitor  : "exact_match"
+  mode     : "max"
+
+eval:
+  greedy_every: 4
+
+targets:
+  bleu4       : 88.0
+  exact_match : 0.55
+  compile_rate: 0.90

@@ -1,0 +1,94 @@
+phase: 2
+description: "Decoder training — freeze encoder, train decoder"
+
+model:
+  d_model      : 256
+  vocab_size   : 282
+  n_layers     : 6
+  n_heads      : 8
+  ffn_dim      : 1024
+  patch_size   : 8
+  dropout      : 0.1
+  use_count    : false
+  dec_n_layers : 4
+  aux_drop_rate: 0.30
+  arm_dc       : 32
+  arm_kernel   : 5
+
+training:
+  batch_size      : 32
+  num_workers     : 2
+  pin_memory      : false
+  prefetch_factor : 1
+  cache_images    : false
+  max_epochs      : 30
+  clip_grad_norm  : 1.0
+  freeze_encoder  : true
+  lr_encoder_scale: 0.1
+
+optimizer:
+  type        : adamw
+  lr_decoder  : 5.0e-4
+  lr_encoder  : 0.0
+  weight_decay: 1.0e-4
+  betas       : [0.9, 0.999]
+
+scheduler:
+  type        : cosine_with_warmup
+  warmup_steps: 200
+  min_lr      : 1.0e-6
+
+loss:
+  weights:
+    ce      : 1.00
+    struct  : 0.30
+    token1  : 0.20
+    token2  : 0.10
+    coverage: 0.03    # fix: 0.10 → 0.03, warmup từ đầu
+    contrast: 0.05
+  flags:
+    use_coverage: true    # fix: false → true, bật từ epoch 1 với w=0.03
+    use_contrast: false
+
+scheduled_sampling:
+  enabled: false          # fix: true → false, Phase 3 xử lý SS
+
+coverage_loss:
+  weight_start  : 0.03
+  weight_target : 0.10
+  weight_condition:
+    repeat_rate_max: 0.15  # tăng lên 0.05 khi repeat < 0.15
+
+data:
+  train_jsonl: "datasets/im2latex/im2latex_train.jsonl"
+  val_jsonl  : "datasets/im2latex/im2latex_val.jsonl"
+  img_dir    : "datasets/im2latex/image"
+
+checkpoint:
+  load_encoder: "mer_encoder/runs/phase1_v4_3best.pt"
+  save_dir    : "mer_decoder/runs"
+  last        : "mer_decoder/runs/phase2_11_last.pt"
+  best        : "mer_decoder/runs/phase2_11_best.pt"
+  best_metric : "repeat_rate"   # fix: bleu4 → repeat_rate (min)
+  save_every  : 1
+
+logging:
+  log_every : 50
+  eval_every: 1
+  run_name  : "phase2_v4_run11"
+  log_dir   : "logs/phase2_v4_run11"
+
+early_stopping:
+  patience : 5
+  min_delta: 1.0e-4
+  monitor  : "repeat_rate"
+  mode     : "min"
+
+phase_pass:
+  eos_rate_min        : 0.80
+  repeat_rate_max     : 0.15
+  repeat_stable_epochs: 3
+  bleu_min            : 65.0
+
+eval:
+  greedy_every: 4

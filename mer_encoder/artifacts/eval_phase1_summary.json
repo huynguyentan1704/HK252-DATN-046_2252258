@@ -1,0 +1,22 @@
+{
+  "checkpoint": "mer_encoder/runs/phase1_n_last.pt",
+  "n_samples": 500,
+  "silhouette_scores": {
+    "frac": 0.0513,
+    "sqrt": 0.0303,
+    "sum": 0.0242,
+    "int": 0.0297,
+    "prod": 0.0372,
+    "sup": 0.0512,
+    "sub": 0.0861
+  },
+  "struct_distribution": {
+    "frac": 238,
+    "sqrt": 46,
+    "sum": 53,
+    "int": 65,
+    "prod": 8,
+    "sup": 396,
+    "sub": 407
+  }
+}

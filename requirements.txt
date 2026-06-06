@@ -1,0 +1,27 @@
+# Base utilities (no PyTorch)
+numpy
+psutil
+rich
+jupyter
+ipykernel
+matplotlib
+pandas
+nltk
+
+# Vision encoder
+torchvision
+torch
+lightning
+lightly
+timm
+umap-learn
+pillow
+
+# logging (optional but recommended)
+tensorboard
+
+
+# NVIDIA NVML python binding (to avoid pynvml deprecated warning)
+nvidia-ml-py
+
+

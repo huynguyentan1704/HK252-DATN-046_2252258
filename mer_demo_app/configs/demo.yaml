@@ -1,0 +1,16 @@
+# mer_demo_app/configs/demo.yaml
+
+checkpoint: "mer_decoder/runs/phase3_ss2_best.pt"
+vocab_path:  "dataset/im2latex/vocab.json"
+device:      "mps"   # mac apple silicon — đổi "cpu" nếu cần
+
+image:
+  height: 96
+  width:  1280
+
+decode:
+  beam_size: 5
+  max_len:   500
+
+render:
+  dpi: 600

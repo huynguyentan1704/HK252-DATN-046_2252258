@@ -1,0 +1,116 @@
+{
+  "checkpoint": "mer_encoder/runs/phase1_v4_3best.pt",
+  "n_samples": 500,
+  "struct_distribution": {
+    "frac": 238,
+    "sqrt": 46,
+    "sum": 53,
+    "int": 65,
+    "prod": 8,
+    "sup": 396,
+    "sub": 407
+  },
+  "silhouette_scores": {
+    "frac": 0.0811,
+    "sqrt": 0.0453,
+    "sum": 0.051,
+    "int": 0.0482,
+    "prod": 0.0351,
+    "sup": 0.0531,
+    "sub": 0.0715
+  },
+  "confidence_analysis": {
+    "frac": {
+      "f1": 1.0,
+      "conf_tp": 0.9986,
+      "conf_tn": 0.998,
+      "conf_fp": 0,
+      "conf_fn": 0,
+      "n_pos": 238,
+      "n_neg": 262,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "sqrt": {
+      "f1": 0.9787,
+      "conf_tp": 0.9987,
+      "conf_tn": 0.9977,
+      "conf_fp": 0.704,
+      "conf_fn": 0,
+      "n_pos": 46,
+      "n_neg": 454,
+      "precision": 0.9583,
+      "recall": 1.0
+    },
+    "sum": {
+      "f1": 0.9905,
+      "conf_tp": 0.9993,
+      "conf_tn": 0.9986,
+      "conf_fp": 0,
+      "conf_fn": 0.0005,
+      "n_pos": 53,
+      "n_neg": 447,
+      "precision": 1.0,
+      "recall": 0.9811
+    },
+    "int": {
+      "f1": 0.9844,
+      "conf_tp": 0.9965,
+      "conf_tn": 0.9986,
+      "conf_fp": 0,
+      "conf_fn": 0.016,
+      "n_pos": 65,
+      "n_neg": 435,
+      "precision": 1.0,
+      "recall": 0.9692
+    },
+    "prod": {
+      "f1": 1.0,
+      "conf_tp": 0.9996,
+      "conf_tn": 0.9989,
+      "conf_fp": 0,
+      "conf_fn": 0,
+      "n_pos": 8,
+      "n_neg": 492,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "sup": {
+      "f1": 0.9912,
+      "conf_tp": 0.9955,
+      "conf_tn": 0.992,
+      "conf_fp": 0.9588,
+      "conf_fn": 0.0912,
+      "n_pos": 396,
+      "n_neg": 104,
+      "precision": 0.9924,
+      "recall": 0.9899
+    },
+    "sub": {
+      "f1": 0.9963,
+      "conf_tp": 0.9976,
+      "conf_tn": 0.9792,
+      "conf_fp": 0.9787,
+      "conf_fn": 0.3161,
+      "n_pos": 407,
+      "n_neg": 93,
+      "precision": 0.9975,
+      "recall": 0.9951
+    }
+  },
+  "attention_entropy": {
+    "mean": 3.9082,
+    "std": 0.4469,
+    "min": 2.385,
+    "max_possible": 6.1738
+  },
+  "robustness": {
+    "noise_mean_sim": {
+      "0.1": 0.2117,
+      "0.3": 0.1356,
+      "0.5": 0.1013,
+      "1.0": 0.0827
+    },
+    "blank_mean_sim": 0.0841
+  }
+}

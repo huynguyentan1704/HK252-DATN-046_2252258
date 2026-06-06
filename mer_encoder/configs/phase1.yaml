@@ -1,0 +1,81 @@
+# mer_encoder/configs/phase1.yaml
+phase: 1
+description: "Encoder warmup — train kỹ hơn, tránh overfit"
+
+model:
+  d_model   : 256
+  vocab_size : 282
+  n_layers   : 6
+  n_heads    : 8
+  ffn_dim    : 1024
+  patch_size : 8
+  dropout    : 0.1
+  use_count  : false
+  dec_n_layers: 4
+  cov_penalty : 0.3
+  aux_drop_rate: 0.30
+  coverage_update_per_layer: true
+
+training:
+  batch_size     : 32
+  num_workers    : 24
+  pin_memory     : true
+  prefetch_factor: 8
+  cache_images   : false
+  max_epochs     : 15        # giảm từ 100 → 30, đủ để học kỹ
+  clip_grad_norm : 1.0
+  freeze_encoder : false
+
+optimizer:
+  type        : adamw
+  lr_encoder  : 2.0e-4      # giảm từ 5e-4 → 2e-4, tránh spike
+  lr_decoder  : 2.0e-5      # giảm tương ứng
+  weight_decay: 5.0e-5      # giảm từ 1e-4 → 5e-5, ít regularize hơn
+  betas       : [0.9, 0.999]
+
+scheduler:
+  type        : cosine_with_warmup
+  warmup_steps: 1500         # tăng từ 500 → 1500 (~1 epoch), LR lên chậm hơn
+  min_lr      : 1.0e-6
+
+loss:
+  weights:
+    ce      : 0.05
+    struct  : 0.50
+    token1  : 0.20
+    token2  : 0.10
+    coverage: 0.10
+    contrast: 0.05
+  flags:
+    use_coverage: false
+    use_contrast: false
+
+targets:
+  struct_f1  : 0.92
+  token1_acc : 0.75
+  token2_acc : 0.65
+
+data:
+  train_jsonl: "datasets/im2latex/im2latex_train.jsonl"
+  val_jsonl  : "datasets/im2latex/im2latex_val.jsonl"
+  img_dir    : "datasets/im2latex/image"
+
+checkpoint:
+  save_dir   : "mer_encoder/runs"
+  last       : "mer_encoder/runs/phase1_3_last.pt"
+  best       : "mer_encoder/runs/phase1_3_best.pt"
+  best_metric: "val_loss"    # đổi từ struct_f1 → val_loss, ổn định hơn
+  save_every : 1
+
+logging:
+  log_every : 50
+  eval_every: 1
+  log_dir   : "logs"
+  run_name  : "phase1_run3"  # run mới
+
+early_stopping:
+  patience : 5               # tăng từ 3 → 5, chịu được spike nhỏ
+  min_delta: 0.001           # nới lỏng từ 0.0001 → 0.001
+
+eval:
+  greedy_every: 0

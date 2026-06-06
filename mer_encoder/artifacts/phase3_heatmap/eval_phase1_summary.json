@@ -1,0 +1,116 @@
+{
+  "checkpoint": "mer_decoder/runs/phase3_ss2_best.pt",
+  "n_samples": 200,
+  "struct_distribution": {
+    "frac": 100,
+    "sqrt": 17,
+    "sum": 24,
+    "int": 28,
+    "prod": 6,
+    "sup": 166,
+    "sub": 158
+  },
+  "silhouette_scores": {
+    "frac": 0.061,
+    "sqrt": 0.0326,
+    "sum": 0.0445,
+    "int": 0.0413,
+    "prod": 0.04,
+    "sup": 0.0465,
+    "sub": 0.0678
+  },
+  "confidence_analysis": {
+    "frac": {
+      "f1": 0.995,
+      "conf_tp": 0.9933,
+      "conf_tn": 0.9954,
+      "conf_fp": 0.567,
+      "conf_fn": 0,
+      "n_pos": 100,
+      "n_neg": 100,
+      "precision": 0.9901,
+      "recall": 1.0
+    },
+    "sqrt": {
+      "f1": 1.0,
+      "conf_tp": 0.9968,
+      "conf_tn": 0.9973,
+      "conf_fp": 0,
+      "conf_fn": 0,
+      "n_pos": 17,
+      "n_neg": 183,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "sum": {
+      "f1": 1.0,
+      "conf_tp": 0.9986,
+      "conf_tn": 0.9981,
+      "conf_fp": 0,
+      "conf_fn": 0,
+      "n_pos": 24,
+      "n_neg": 176,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "int": {
+      "f1": 1.0,
+      "conf_tp": 0.9992,
+      "conf_tn": 0.9974,
+      "conf_fp": 0,
+      "conf_fn": 0,
+      "n_pos": 28,
+      "n_neg": 172,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "prod": {
+      "f1": 1.0,
+      "conf_tp": 0.9987,
+      "conf_tn": 0.999,
+      "conf_fp": 0,
+      "conf_fn": 0,
+      "n_pos": 6,
+      "n_neg": 194,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "sup": {
+      "f1": 1.0,
+      "conf_tp": 0.9971,
+      "conf_tn": 0.9916,
+      "conf_fp": 0,
+      "conf_fn": 0,
+      "n_pos": 166,
+      "n_neg": 34,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "sub": {
+      "f1": 0.9968,
+      "conf_tp": 0.9975,
+      "conf_tn": 0.9808,
+      "conf_fp": 0.5742,
+      "conf_fn": 0,
+      "n_pos": 158,
+      "n_neg": 42,
+      "precision": 0.9937,
+      "recall": 1.0
+    }
+  },
+  "attention_entropy": {
+    "mean": 4.1704,
+    "std": 0.4526,
+    "min": 2.7223,
+    "max_possible": 6.1738
+  },
+  "robustness": {
+    "noise_mean_sim": {
+      "0.1": 0.175,
+      "0.3": 0.1138,
+      "0.5": 0.1114,
+      "1.0": 0.1002
+    },
+    "blank_mean_sim": 0.0922
+  }
+}
