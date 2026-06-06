@@ -272,42 +272,7 @@ Phase 3 + Beam Search + Grammar Constraints
 
 ---
 
-## 10. Notes About Large Files
-
-The following files should not be committed to GitHub:
-
-```text
-datasets/
-*.pt
-*.pth
-*.ckpt
-logs/
-runs/
-artifacts/
-outputs/
-```
-
-Recommended `.gitignore` entries:
-
-```gitignore
-datasets/
-*.pt
-*.pth
-*.ckpt
-logs/
-runs/
-artifacts/
-outputs/
-__pycache__/
-.ipynb_checkpoints/
-.DS_Store
-```
-
-Checkpoints and datasets should be stored separately using cloud storage or release artifacts.
-
----
-
-## 11. Author
+## 10. Author
 
 **Nguyen Tan Huy**  
 Student ID: **2252258**  
@@ -316,6 +281,6 @@ Thesis Title: **Automatic Extraction of Printed Mathematical Formulas in Documen
 
 ---
 
-## 12. License
+## 11. License
 
 This repository is intended for academic and research purposes.
